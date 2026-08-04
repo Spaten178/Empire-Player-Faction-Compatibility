@@ -3,6 +3,7 @@
   <name>Empire Player Faction Compatibility</name>
   <author>Spaten178</author>
   <packageId>spaten178.empireplayerfactioncompatibility</packageId>
+  <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>

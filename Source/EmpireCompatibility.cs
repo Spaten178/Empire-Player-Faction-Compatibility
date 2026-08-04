@@ -9,48 +9,69 @@ namespace EmpirePlayerFactionCompatibility
     [StaticConstructorOnStartup]
     public static class EmpireCompatibility
     {
+        private const string ModName = "Empire Player Faction Compatibility";
+        private const string Version = "1.0.0";
+        private const string Prefix = "[" + ModName + " v" + Version + "]";
+
         static EmpireCompatibility()
         {
             try
             {
-                FactionDef empire = DefDatabase<FactionDef>.GetNamedSilentFail("Empire");
+                FactionDef empire =
+                    DefDatabase<FactionDef>.GetNamedSilentFail("Empire");
+
                 if (empire == null)
                 {
-                    Log.Warning("[Empire Player Faction Compatibility] Empire FactionDef not found.");
+                    Log.Error(Prefix + " Empire FactionDef not found.");
                     return;
                 }
 
                 const BindingFlags flags =
-                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                    BindingFlags.Instance |
+                    BindingFlags.Public |
+                    BindingFlags.NonPublic;
 
-                FieldInfo playerField = typeof(FactionDef).GetField("isPlayer", flags);
+                FieldInfo playerField =
+                    typeof(FactionDef).GetField("isPlayer", flags);
+
                 FieldInfo whitelistField =
-                    typeof(FactionDef).GetField("permanentEnemyToEveryoneExcept", flags);
+                    typeof(FactionDef).GetField(
+                        "permanentEnemyToEveryoneExcept",
+                        flags
+                    );
 
                 if (playerField == null)
                 {
-                    Log.Error("[Empire Player Faction Compatibility] FactionDef.isPlayer was not found.");
+                    Log.Error(
+                        Prefix + " FactionDef.isPlayer was not found."
+                    );
                     return;
                 }
 
                 if (whitelistField == null)
                 {
                     Log.Error(
-                        "[Empire Player Faction Compatibility] " +
-                        "FactionDef.permanentEnemyToEveryoneExcept was not found."
+                        Prefix +
+                        " FactionDef.permanentEnemyToEveryoneExcept was not found."
                     );
                     return;
                 }
 
-                IList whitelist = whitelistField.GetValue(empire) as IList;
+                IList whitelist =
+                    whitelistField.GetValue(empire) as IList;
+
                 if (whitelist == null)
                 {
-                    whitelist = Activator.CreateInstance(whitelistField.FieldType) as IList;
+                    whitelist =
+                        Activator.CreateInstance(
+                            whitelistField.FieldType
+                        ) as IList;
+
                     if (whitelist == null)
                     {
                         Log.Error(
-                            "[Empire Player Faction Compatibility] " +
-                            "Could not create the Empire diplomacy whitelist."
+                            Prefix +
+                            " Could not create the Empire diplomacy whitelist."
                         );
                         return;
                     }
@@ -60,7 +81,10 @@ namespace EmpirePlayerFactionCompatibility
 
                 int added = 0;
 
-                foreach (FactionDef factionDef in DefDatabase<FactionDef>.AllDefsListForReading)
+                foreach (
+                    FactionDef factionDef
+                    in DefDatabase<FactionDef>.AllDefsListForReading
+                )
                 {
                     if (factionDef == null || factionDef == empire)
                     {
@@ -68,9 +92,13 @@ namespace EmpirePlayerFactionCompatibility
                     }
 
                     object value = playerField.GetValue(factionDef);
-                    bool isPlayer = value is bool && (bool)value;
+                    bool isPlayer =
+                        value is bool && (bool)value;
 
-                    if (!isPlayer || whitelist.Contains(factionDef))
+                    if (
+                        !isPlayer ||
+                        whitelist.Contains(factionDef)
+                    )
                     {
                         continue;
                     }
@@ -79,22 +107,25 @@ namespace EmpirePlayerFactionCompatibility
                     added++;
 
                     Log.Message(
-                        "[Empire Player Faction Compatibility] Added player faction '" +
+                        Prefix +
+                        " Added player faction '" +
                         factionDef.defName +
                         "' to the Empire diplomacy whitelist."
                     );
                 }
 
                 Log.Message(
-                    "[Empire Player Faction Compatibility] Finished. Added " +
+                    Prefix +
+                    " Initialization complete. Added " +
                     added +
-                    " custom player faction(s)."
+                    " custom player faction(s) to the Empire whitelist."
                 );
             }
             catch (Exception exception)
             {
                 Log.Error(
-                    "[Empire Player Faction Compatibility] Failed safely:\n" +
+                    Prefix +
+                    " Failed safely:\n" +
                     exception
                 );
             }
