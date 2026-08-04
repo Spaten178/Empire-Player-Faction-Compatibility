@@ -1,44 +1,85 @@
 # Empire Player Faction Compatibility
 
-A RimWorld 1.6 compatibility mod that automatically adds every loaded player
-`FactionDef` to the Royalty Empire's `permanentEnemyToEveryoneExcept` whitelist.
+Automatically restores normal Royalty Empire diplomacy for custom RimWorld player factions.
 
-## What it fixes
+![RimWorld](https://img.shields.io/badge/RimWorld-1.6-informational)
+![Release](https://img.shields.io/github/v/release/Spaten178/Empire-Player-Faction-Compatibility)
+![Build](https://github.com/Spaten178/Empire-Player-Faction-Compatibility/actions/workflows/build.yml/badge.svg)
+![License](https://img.shields.io/github/license/Spaten178/Empire-Player-Faction-Compatibility)
 
-Custom player factions can become permanently trapped at:
+## The Problem
+
+RimWorld's Royalty Empire uses a whitelist to determine which factions may have normal diplomatic relations with it.
+
+Some modded starts create a custom player `FactionDef` that is not included in that whitelist.
+
+If the Empire becomes hostile, the player can become permanently trapped at:
 
 > Permanent hostile: -100 max
 
-This mod detects player factions automatically and allows normal Empire
-goodwill, peace, neutrality, alliances, quests, honor, and titles.
+Gifts, quests, save edits, and Dev Mode relation changes cannot overcome that restriction.
 
-NPC faction diplomacy remains unchanged.
+## The Solution
+
+Empire Player Faction Compatibility automatically:
+
+- Detects every loaded player faction.
+- Adds missing player factions to the Empire diplomacy whitelist.
+- Preserves the Empire's normal behavior toward NPC factions.
+- Works with existing saves.
+- Supports future custom player-faction starts automatically.
+- Avoids modifying Royalty game files or save files.
 
 ## Installation
 
-1. Open the latest successful GitHub Actions build.
-2. Download the `Empire-Player-Faction-Compatibility` artifact.
-3. Extract `Empire_Player_Faction_Compatibility.zip`.
-4. Move the mod folder into `RimWorld/Mods`.
-5. Enable it after Royalty and Vanilla Factions Expanded - Empire.
+1. Download the latest release ZIP.
+2. Extract `Empire_Player_Faction_Compatibility`.
+3. Place the folder inside:
+4. Enable Empire Player Faction Compatibility.
+5. Place it after Royalty and mods that add custom player factions.
 6. Restart RimWorld.
 
-## Building
+The installed structure should be:
 
-The repository uses
-[`Krafs.Rimworld.Ref`](https://www.nuget.org/packages/Krafs.Rimworld.Ref)
-reference assemblies. No copyrighted RimWorld game DLLs are stored here.
+Empire_Player_Faction_Compatibility/
+├── About/
+│   └── About.xml
+├── Assemblies/
+│   └── EmpirePlayerFactionCompatibility.dll
+└── README.md
 
-GitHub Actions automatically builds a drag-and-drop mod ZIP after each push.
+## Existing Saves
 
-## Testing
+The mod is safe to add to an existing save.
 
-After loading RimWorld, `Player.log` should contain a message like:
+It removes the permanent diplomatic restriction, but it does not automatically replace the stored goodwill value.
+
+For example, an Empire already at -100 will remain at -100, but relations can then be repaired normally through:
+
+Gifts
+Quests
+Dev Mode
+Other goodwill mechanics
+Compatibility
+
+Designed for:
+
+RimWorld 1.6
+Royalty
+Vanilla Factions Expanded - Empire
+GrimWorld
+Custom scenarios
+Custom player factions
+Existing saves
+
+The mod does not require Vanilla Factions Expanded - Empire. It fixes the underlying Royalty Empire faction definition.
+
+## Limitations
+
+This mod fixes permanent Empire hostility caused specifically by a missing custom player-faction whitelist entry.
+
+It does not repair unrelated diplomacy problems caused by other mods, broken saves, quests, or faction events.
 
 ```text
-[Empire Player Faction Compatibility] Added player faction 'GW_HOI_FaultyRecon' to the Empire diplomacy whitelist.
-```
-
-## License
-
-MIT
+README.md
+CHANGELOG.md
