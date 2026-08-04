@@ -9,11 +9,20 @@ namespace EmpirePlayerFactionCompatibility
     [StaticConstructorOnStartup]
     public static class EmpireCompatibility
     {
-        private const string ModName = "Empire Player Faction Compatibility";
+        private const string ModName =
+            "Empire Player Faction Compatibility";
+
         private const string Version = "1.0.0";
-        private const string Prefix = "[" + ModName + " v" + Version + "]";
+
+        private const string Prefix =
+            "[" + ModName + " v" + Version + "]";
 
         static EmpireCompatibility()
+        {
+            Initialize();
+        }
+
+        private static void Initialize()
         {
             try
             {
@@ -95,10 +104,7 @@ namespace EmpirePlayerFactionCompatibility
                     bool isPlayer =
                         value is bool && (bool)value;
 
-                    if (
-                        !isPlayer ||
-                        whitelist.Contains(factionDef)
-                    )
+                    if (!isPlayer || whitelist.Contains(factionDef))
                     {
                         continue;
                     }
