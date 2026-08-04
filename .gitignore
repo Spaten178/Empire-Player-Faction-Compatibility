@@ -1,0 +1,7 @@
+bin/
+obj/
+Assemblies/
+release/
+*.user
+*.suo
+.vs/
