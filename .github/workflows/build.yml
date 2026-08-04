@@ -1,0 +1,48 @@
+name: Build RimWorld Mod
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore EmpirePlayerFactionCompatibility.csproj
+
+      - name: Build DLL
+        run: dotnet build EmpirePlayerFactionCompatibility.csproj --configuration Release --no-restore
+
+      - name: Create drag-and-drop mod folder
+        shell: pwsh
+        run: |
+          $release = "release/Empire_Player_Faction_Compatibility"
+          New-Item -ItemType Directory -Force "$release/About" | Out-Null
+          New-Item -ItemType Directory -Force "$release/Assemblies" | Out-Null
+          Copy-Item "About/About.xml" "$release/About/About.xml"
+          Copy-Item "Assemblies/EmpirePlayerFactionCompatibility.dll" "$release/Assemblies/"
+          Copy-Item "README.md" "$release/README.md"
+          Compress-Archive -Path "$release" -DestinationPath "release/Empire_Player_Faction_Compatibility.zip" -Force
+
+      - name: Upload finished mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Empire-Player-Faction-Compatibility
+          path: release/Empire_Player_Faction_Compatibility.zip
+          if-no-files-found: error
+          retention-days: 90

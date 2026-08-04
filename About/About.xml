@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Empire Player Faction Compatibility</name>
+  <author>Spaten178</author>
+  <packageId>spaten178.empireplayerfactioncompatibility</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>
+    Automatically adds all loaded player factions to the Royalty Empire's
+    permanentEnemyToEveryoneExcept whitelist. Custom player factions can use
+    normal Empire diplomacy while NPC faction behavior remains unchanged.
+  </description>
+  <loadAfter>
+    <li>ludeon.rimworld.royalty</li>
+    <li>oskarpotocki.vanillafactionsexpanded.core</li>
+    <li>oskarpotocki.vfe.empire</li>
+  </loadAfter>
+</ModMetaData>
